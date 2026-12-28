@@ -353,3 +353,5 @@ img{max-width:100%;height:auto}
 .lb-close{top:12px;right:12px}.lb-prev{left:8px;top:50%;transform:translateY(-50%)}.lb-next{right:8px;top:50%;transform:translateY(-50%)}
 .lb-count{position:absolute;bottom:14px;left:50%;transform:translateX(-50%);color:var(--pa);font-size:14px}
 @media (max-width:600px){.lbox{padding:64px 8px}.lb-prev,.lb-next{top:auto;bottom:6px;transform:none}}
+.ed-item img,.gal-item img,.pstrip img,.album img,.card-img,.slides img.slide{object-position:center 22%}
+.credit{margin-top:14px;font-size:13px;color:var(--mu2)}
