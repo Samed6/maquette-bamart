@@ -321,3 +321,5 @@ img{max-width:100%;height:auto}
 .foot-grid a{color:#C9C6EA;text-decoration:underline;text-underline-offset:3px}
 .foot-grid a:hover{color:var(--ye)}
 .plan a{text-decoration:none}
+.logo-slot{position:relative;overflow:hidden}
+.logo-slot img{position:absolute;left:14%;top:12%;width:72%;height:76%;max-width:none;max-height:none;object-fit:contain}

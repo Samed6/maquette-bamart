@@ -57,7 +57,7 @@ puis ouvrir http://localhost:8000.
 
 Les 9 pages partagent le même en-tête et le même pied de page. Elles sont produites par `.source/build.py`, ce qui évite de recopier une modification du menu dans chaque fichier. Le script attend Python 3 avec Pillow et des chemins de travail propres à sa machine d'origine : on peut aussi modifier directement les fichiers HTML.
 
-Après une modification de `css/style.css` ou des fichiers `js/`, changer le numéro `?v=8` dans les balises `<link>` et `<script>` des pages pour forcer le navigateur à recharger.
+Après une modification de `css/style.css` ou des fichiers `js/`, changer le numéro `?v=9` dans les balises `<link>` et `<script>` des pages pour forcer le navigateur à recharger.
 
 ## Ce qui reste à fournir par l'association
 
