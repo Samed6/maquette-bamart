@@ -284,3 +284,6 @@ img.slide{object-fit:cover;object-position:45% 8%}
 .don-cta p+p{color:#D9D6F2;max-width:560px}
 @media (max-width:700px){.time-row{width:auto;flex:1 1 100%}.flyer{transform:none;flex-basis:100%}}
 @media (prefers-reduced-motion:reduce){.slide{animation:none}.s1{opacity:1}.s2,.s3{opacity:0}.dots{display:none}}
+.logo-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+.don-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media (max-width:700px){.logo-grid,.don-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
