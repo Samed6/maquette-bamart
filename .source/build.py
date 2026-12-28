@@ -6,8 +6,8 @@ OUT = sys.argv[1]
 os.makedirs(OUT, exist_ok=True)
 
 IN, YE, BU, PA = '#17196B', '#FFF56E', '#8B1A1A', '#F4EFE4'
-V = '9'  # version des fichiers css et js, à changer pour forcer le rechargement
-DEF = {'dateCourte': 'Juillet', 'dateLongue': 'Juillet 2026', 'lieu': 'Lieu à confirmer', 'horaires': 'Horaires à confirmer',
+V = '10'  # version des fichiers css et js, à changer pour forcer le rechargement
+DEF = {'dateCourte': 'Juillet', 'dateLongue': 'Juillet 2027', 'lieu': 'Lieu à confirmer', 'horaires': 'Horaires à confirmer',
        'telephone': '+33 6 34 09 39 80', 'whatsapp': '33634093980', 'email': 'roberto.ngangoum@yahoo.fr'}
 DC = f'<span data-cfg="evenement.dateCourte">{DEF["dateCourte"]}</span>'
 DL = f'<span data-cfg="evenement.dateLongue">{DEF["dateLongue"]}</span>'
@@ -224,7 +224,7 @@ home = f'''<section class="home-hero">
 <h1 class="h-home">Racines <span class="it-y">&amp;</span> Richesses</h1>
 <p class="hh-sub">le cœur bamiléké célébré</p>
 </div>
-<div class="hh-date"><p class="thin-xl">{DC}</p><p>Édition 2026<br>Paris 13e · {LIEU}<br>{HOR}</p></div>
+<div class="hh-date"><p class="thin-xl">{DC}</p><p>Édition 2027<br>Paris 13e · {LIEU}<br>{HOR}</p></div>
 <div class="btns"><a class="btn-y btn-lg" href="billets.html">Choisir mon pack{ARROW}</a><a class="btn-line-l btn-lg" href="programme.html">Le programme</a></div>
 </div>
 <div class="mosaic">
@@ -270,9 +270,9 @@ home = f'''<section class="home-hero">
 
 <section class="wrap sec flyer-sec">
 <div class="flyer-wrap">
-<div class="flyer" data-affiche><span>L'affiche 2026<br>arrive bientôt</span></div>
+<div class="flyer" data-affiche><span>L'affiche 2027<br>arrive bientôt</span></div>
 <div class="flyer-t">
-<p class="kicker">L'affiche 2026</p>
+<p class="kicker">L'affiche 2027</p>
 <h2 class="h-md">Partagez l'affiche autour de vous</h2>
 <p>Le flyer officiel du festival, à télécharger et à envoyer sur WhatsApp ou sur les réseaux.</p>
 <div class="btns"><a class="btn-i" href="#" data-href="{{affiche}}" data-download data-soon="Affiche bientôt disponible"><span class="lbl">Télécharger l'affiche</span></a><a class="btn-line" href="programme.html">Voir le programme</a></div>
@@ -283,14 +283,14 @@ home = f'''<section class="home-hero">
 <section class="wrap sec">
 {sec_title('Tambours', ' de savoir', '<a class="link-i" href="conferences.html">Les 4 conférences</a>')}
 <div class="conf-grid">{conf_cards}</div>
-<p class="note">Intervenants 2025, à remplacer par ceux de 2026.</p>
+<p class="note">Intervenants 2025, à remplacer par ceux de 2027.</p>
 </section>
 
 <section class="band-in">
 <div class="wrap sec">
 {sec_title('Votre ', 'pack', '<a class="link-y" href="billets.html">Tous les billets</a>', color='y')}
 <div class="stub-grid">{packs_home}</div>
-<p class="note-l">Tarifs de l'édition 2025, à confirmer pour 2026.</p>
+<p class="note-l">Tarifs de l'édition 2025, à confirmer pour 2027.</p>
 </div>
 </section>
 
@@ -318,8 +318,8 @@ home = f'''<section class="home-hero">
 <div class="sq" style="background:{BU}">{glyph('zig', YE, '60%')}</div>
 </div>
 </section>'''
-page('index.html', "Bam'Art 2026 · Accueil",
-     "Maquette de la page d'accueil du festival Bam'Art 2026 à Paris, festival des cultures bamiléké et caribéenne organisé par Bami Power Solidaire. Programme, conférences, packs de billets, exposants, sponsors et photos de l'édition 2025.",
+page('index.html', "Bam'Art 2027 · Accueil",
+     "Maquette de la page d'accueil du festival Bam'Art 2027 à Paris, festival des cultures bamiléké et caribéenne organisé par Bami Power Solidaire. Programme, conférences, packs de billets, exposants, sponsors et photos de l'édition 2025.",
      'index.html', home)
 
 # ---------------------------------------------------------------- Billets
@@ -329,7 +329,7 @@ def ticket(roman, name, band_bg, gl, feats, price, yellow=False, badge='', key='
     return f'''<div class="ticket{' ticket-y' if yellow else ''}">
 <div class="t-band" style="background:{band_bg}" aria-hidden="true">{glyph(gl, YE, '54')}</div>
 <div class="t-mid"><div class="t-name"><span class="roman">{roman}</span><h3>{name}</h3>{b}</div><ul class="feats">{lis}</ul></div>
-<div class="t-stub"><p class="lab-s">Bam'Art 2026 · pack {roman.rstrip('.')}</p><p class="thin-price">{price}</p>{pay(key, 'Acheter ce pack')}</div>
+<div class="t-stub"><p class="lab-s">Bam'Art 2027 · pack {roman.rstrip('.')}</p><p class="thin-price">{price}</p>{pay(key, 'Acheter ce pack')}</div>
 </div>'''
 
 F = ['Entrée, exposants, défilé, spectacles', 'Tombola', '4 conférences', 'Repas et boisson']
@@ -349,11 +349,11 @@ for k, v in M.items():
     tds = ''.join(f'<td{" class=\"hl\"" if i == 3 else ""}>{CHECK if x else DASH}<span class="sr">{"inclus" if x else "non inclus"}</span></td>' for i, x in enumerate(v))
     trs += f'<tr><th scope="row">{k}</th>{tds}</tr>'
 
-billets = hero('Billetterie · édition 2026', 'Billets', ' &amp; packs',
+billets = hero('Billetterie · édition 2027', 'Billets', ' &amp; packs',
                f'<p>Paris 13e · {LIEU} · {HOR}<br>Gratuit pour les moins de 15 ans.<br>Billet envoyé par e-mail après le paiement.</p>',
                'iyicbioiiyoiibicydiibdio', DC) + f'''
 <section class="wrap sec-t">
-{sec_title('Quatre ', 'façons', '<p>Tarifs de l\'édition 2025, à confirmer pour 2026.</p>')}
+{sec_title('Quatre ', 'façons', '<p>Tarifs de l\'édition 2025, à confirmer pour 2027.</p>')}
 <div class="tickets">{tickets}</div>
 </section>
 <section class="wrap sec-s">
@@ -371,8 +371,8 @@ billets = hero('Billetterie · édition 2026', 'Billets', ' &amp; packs',
 <div style="background:{BU};color:{PA}"><p class="kicker" style="color:{YE}">Tombola</p><p>Tirage en public en fin d'après-midi : un billet d'avion et une semaine au pays bamiléké, des cosmétiques afro, des soins capillaires.</p></div>
 <div style="background:{PA}"><p class="kicker">Une question</p><p><a {WA}>WhatsApp</a> au {TEL}. Billets aussi en vente à l'entrée.</p></div>
 </section>'''
-page('billets.html', "Bam'Art 2026 · Billets & packs",
-     "Maquette de la page billetterie du festival Bam'Art 2026 : quatre packs (Standard, Confort, Medium, Premium), billets à la carte, tableau comparatif et informations de paiement.",
+page('billets.html', "Bam'Art 2027 · Billets & packs",
+     "Maquette de la page billetterie du festival Bam'Art 2027 : quatre packs (Standard, Confort, Medium, Premium), billets à la carte, tableau comparatif et informations de paiement.",
      'billets.html', billets)
 
 # ---------------------------------------------------------------- À propos
@@ -418,7 +418,7 @@ apropos = hero("L'association", 'À propos', " de Bam'Art",
 <a class="btn-i" {WA}>Écrire sur WhatsApp</a>
 </div>
 </section>'''
-page('a-propos.html', "Bam'Art 2026 · À propos",
+page('a-propos.html', "Bam'Art 2027 · À propos",
      "Maquette de la page À propos du festival Bam'Art : l'association Bami Power Solidaire de Noisy-le-Grand, ce que le festival transmet de la culture bamiléké et à qui il s'adresse.",
      'a-propos.html', apropos)
 
@@ -445,7 +445,7 @@ confp = hero('Symposium culturel', 'Tambours', ' de savoir',
              '<p>Investir, comprendre et célébrer l\'héritage bamiléké.<br>Quatre conférences de 11 h à 16 h.</p>',
              'iidiyiibiioiyicibiiziyib') + f'''
 <section class="wrap sec">
-{sec_title('Le ', 'symposium', '<p>Intervenants et sujets 2025, à remplacer par ceux de 2026. Horaires à confirmer.</p>')}
+{sec_title('Le ', 'symposium', '<p>Intervenants et sujets 2025, à remplacer par ceux de 2027. Horaires à confirmer.</p>')}
 <div class="talks">{talk_html}</div>
 </section>
 <section class="band-in">
@@ -456,10 +456,10 @@ confp = hero('Symposium culturel', 'Tambours', ' de savoir',
 <a class="stub" href="billets.html"><div class="stub-l"><p class="lab">Medium</p><p class="stub-d">Entrée, tombola et 4 conférences</p></div><div class="stub-r"><span class="thin">30€</span></div></a>
 <a class="stub stub-y" href="billets.html"><div class="stub-l"><p class="lab">Premium · tout compris</p><p class="stub-d">Avec le repas et la boisson</p></div><div class="stub-r"><span class="thin">37€</span></div></a>
 </div>
-<p class="note-l">Tarifs de l'édition 2025, à confirmer pour 2026.</p>
+<p class="note-l">Tarifs de l'édition 2025, à confirmer pour 2027.</p>
 </div>
 </section>'''
-page('conferences.html', "Bam'Art 2026 · Conférences",
+page('conferences.html', "Bam'Art 2027 · Conférences",
      "Maquette de la page Conférences du festival Bam'Art : le symposium Tambours de savoir, quatre conférences sur l'investissement au pays, le développement personnel, l'inculturation et l'entrepreneuriat des femmes afro.",
      'conferences.html', confp)
 
@@ -496,7 +496,7 @@ progp = hero('La journée du festival', 'Programme', ' de la journée',
 </section>
 <section class="wrap sec flyer-sec">
 <div class="flyer-wrap">
-<div class="flyer" data-affiche><span>L'affiche 2026<br>arrive bientôt</span></div>
+<div class="flyer" data-affiche><span>L'affiche 2027<br>arrive bientôt</span></div>
 <div class="flyer-t">
 <p class="kicker">L'affiche</p>
 <h2 class="h-md">Tout le programme sur une page</h2>
@@ -506,8 +506,8 @@ progp = hero('La journée du festival', 'Programme', ' de la journée',
 </div>
 </div>
 </section>'''
-page('programme.html', "Bam'Art 2026 · Programme",
-     "Maquette de la page Programme du festival Bam'Art 2026 : la journée heure par heure (conférences, cuisine, défilé, tombola, musique et danses, networking), les plats de l'Ouest et l'affiche officielle.",
+page('programme.html', "Bam'Art 2027 · Programme",
+     "Maquette de la page Programme du festival Bam'Art 2027 : la journée heure par heure (conférences, cuisine, défilé, tombola, musique et danses, networking), les plats de l'Ouest et l'affiche officielle.",
      'programme.html', progp)
 
 # ---------------------------------------------------------------- Sponsors
@@ -550,7 +550,7 @@ spons = hero('Partenaires et donateurs', 'Sponsors', ' &amp; donateurs',
 </div>
 </div>
 </section>'''
-page('sponsors.html', "Bam'Art 2026 · Sponsors & donateurs",
+page('sponsors.html', "Bam'Art 2027 · Sponsors & donateurs",
      "Maquette de la page Sponsors et donateurs du festival Bam'Art : les six partenaires de l'édition 2025, le contact pour devenir sponsor, la liste des donateurs et le bouton pour faire un don.",
      'sponsors.html', spons)
 
@@ -560,17 +560,17 @@ def stand(roman, name, price, size, dims, faces, band, gl, yellow=False, extra='
 <div class="t-band" style="background:{band}" aria-hidden="true">{glyph(gl, YE, '54')}</div>
 <div class="t-mid"><div class="t-name"><span class="roman">{roman}</span><h3>{name}</h3></div>
 <ul class="feats"><li>{CHECK}<span>{size}</span></li><li>{CHECK}<span>{dims}</span></li><li>{CHECK}<span>{faces}</span></li>{extra}</ul></div>
-<div class="t-stub"><p class="lab-s">Stand exposant · 2026</p><p class="thin-price">{price}</p>{pay(key, 'Réserver ce stand')}</div>
+<div class="t-stub"><p class="lab-s">Stand exposant · 2027</p><p class="thin-price">{price}</p>{pay(key, 'Réserver ce stand')}</div>
 </div>'''
 
 expo_names = [("Mary's Cake Factory", 'marys-cake-factory'), ('C.A.Z en cuisine', 'caz-en-cuisine'), ("Coop's Community", 'coops-community'), ('Iliko', 'iliko'), ('IYU', 'iyu'),
               ('Laura Loudjop', 'laura-loudjop'), ('Blessing Grace', 'blessing-grace'), ('Bameso', 'bameso'), ('Cindy Fashion', 'cindy-fashion')]
 expo_html = ''.join(f'<div class="expo"><div class="expo-sq">{img("exposants/" + f + ".jpg", "Logo " + n, 120, 120)}</div><span>{n}</span></div>' for n, f in expo_names)
-expos = hero('Exposants 2026', 'Exposants', ' votre stand',
+expos = hero('Exposants 2027', 'Exposants', ' votre stand',
              '<p>Environ 1 000 visiteurs sur la journée (chiffre annoncé en 2025).<br>Restauration, mode, beauté, services.</p>',
              'iyidiibioyiizibiyidiibic') + f'''
 <section class="wrap sec-t">
-{sec_title('Trois ', 'tailles', '<p>Tarifs de l\'édition 2025, à confirmer pour 2026.</p>')}
+{sec_title('Trois ', 'tailles', '<p>Tarifs de l\'édition 2025, à confirmer pour 2027.</p>')}
 <div class="tickets">
 {stand('I.', 'Start', '280€', '1,28 m²', '160 x 80 cm', '1 face ouverte', IN, 'diamond', key='stand-start')}
 {stand('II.', 'Medium', '360€', '2,7 m²', '210 x 130 cm', '2 faces ouvertes', BU, 'zig', key='stand-medium')}
@@ -592,7 +592,7 @@ expos = hero('Exposants 2026', 'Exposants', ' votre stand',
 {sec_title('Exposants ', '2025', '<p>Neuf marques étaient présentes.</p>')}
 <div class="expo-grid">{expo_html}</div>
 </section>'''
-page('exposants.html', "Bam'Art 2026 · Exposants",
+page('exposants.html', "Bam'Art 2027 · Exposants",
      "Maquette de la page Exposants du festival Bam'Art : trois tailles de stand (Start 280 €, Medium 360 €, Premium 420 €), la réservation en trois étapes et les neuf exposants de l'édition 2025.",
      'exposants.html', expos)
 
@@ -616,7 +616,7 @@ pol = hero('Mentions', 'Politique', ' de confidentialité',
 {pol_html}
 </div>
 </section>'''
-page('politique-de-confidentialite.html', "Bam'Art 2026 · Politique de confidentialité",
+page('politique-de-confidentialite.html', "Bam'Art 2027 · Politique de confidentialité",
      "Maquette de la page Politique de confidentialité du festival Bam'Art : responsable du traitement, données collectées, finalités, destinataires, cookies et droits des visiteurs, avec les passages à compléter.",
      'politique-de-confidentialite.html', pol)
 
@@ -661,13 +661,13 @@ ed = hero('Retour en images', 'Édition', ' 2025',
 <a class="btn-i" href="#album" data-href="{{albumPhotos}}" data-ext data-soon="Album bientôt en ligne"><span class="lbl">Ouvrir l'album</span></a>
 </div>
 <div class="split-p">
-<p class="kicker">Et en 2026</p>
+<p class="kicker">Et en 2027</p>
 <h2 class="h-md" style="color:{IN}">Rendez-vous en {DL}</h2>
 <p>Les packs de la prochaine édition sont sur la page billets.</p>
 <a class="link-i" href="billets.html">Choisir mon pack</a>
 </div>
 </section>'''
-page('edition-2025.html', "Bam'Art 2026 · Édition 2025",
+page('edition-2025.html', "Bam'Art 2027 · Édition 2025",
      "Maquette de la page Édition 2025 du festival Bam'Art : galerie de photos de la journée du 10 mai 2025 à Paris 13e, la vidéo de l'édition et le lien vers l'album complet.",
      'edition-2025.html', ed)
 

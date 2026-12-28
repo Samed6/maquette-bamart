@@ -1,4 +1,4 @@
-# Site du festival Bam'Art 2026
+# Site du festival Bam'Art 2027
 
 Site statique en HTML, CSS et JavaScript du festival Bam'Art (Bami Power Solidaire, Paris). Il reprend le design de la maquette validée par l'association, avec ses retours : page Programme, donateurs sous les sponsors, emplacement de l'affiche et diaporama en haut de l'accueil.
 
@@ -34,7 +34,7 @@ Tout ce qui va changer avant le festival se règle dans `js/config.js`, sans tou
 
 - `evenement` : date courte, date longue, lieu, horaires.
 - `contact` : téléphone, numéro WhatsApp (indicatif et numéro, sans espace ni +), e-mail.
-- `affiche` : chemin de l'affiche, par exemple `images/affiche-2026.jpg`. Elle s'affiche alors sur l'accueil et le programme, avec son bouton de téléchargement.
+- `affiche` : chemin de l'affiche, par exemple `images/affiche-2027.jpg`. Elle s'affiche alors sur l'accueil et le programme, avec son bouton de téléchargement.
 - `albumPhotos` : lien du dossier photos de l'édition 2025.
 - `paiement` : un lien PayPal ou Stripe par pack (`standard`, `confort`, `medium`, `premium`, `entree`, `entree-conferences`, `tombola`, `stand-start`, `stand-medium`, `stand-premium`, `don`).
 - `notesDeTravail` : `true` affiche les petites notes « à confirmer », `false` les retire. À passer à `false` avant la mise en ligne.
@@ -57,18 +57,18 @@ puis ouvrir http://localhost:8000.
 
 Les 9 pages partagent le même en-tête et le même pied de page. Elles sont produites par `.source/build.py`, ce qui évite de recopier une modification du menu dans chaque fichier. Le script attend Python 3 avec Pillow et des chemins de travail propres à sa machine d'origine : on peut aussi modifier directement les fichiers HTML.
 
-Après une modification de `css/style.css` ou des fichiers `js/`, changer le numéro `?v=9` dans les balises `<link>` et `<script>` des pages pour forcer le navigateur à recharger.
+Après une modification de `css/style.css` ou des fichiers `js/`, changer le numéro `?v=10` dans les balises `<link>` et `<script>` des pages pour forcer le navigateur à recharger.
 
 ## Ce qui reste à fournir par l'association
 
-- Date, lieu et horaires de l'édition 2026 (juillet).
+- Date, lieu et horaires de l'édition 2027 (juillet).
 - E-mail de contact et numéro WhatsApp définitifs.
 - Liens de paiement PayPal ou Stripe des packs, des stands et des dons, et les formules définitives.
 - Billets avec QR code : l'outil reste à choisir.
-- L'affiche 2026.
+- L'affiche 2027.
 - Les photos et la vidéo de l'édition 2025 (dossier Google Drive) et le lien de l'album.
 - Le logo Bam'Art en bonne qualité.
-- Les intervenants 2026, les noms des donateurs, les formules de sponsoring.
+- Les intervenants 2027, les noms des donateurs, les formules de sponsoring.
 - Les mentions de la politique de confidentialité (adresse du siège, RNA, durée de conservation, prestataires).
 
 ## Mise en ligne

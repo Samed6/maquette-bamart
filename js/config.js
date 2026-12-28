@@ -7,7 +7,7 @@
 window.BAMART = {
   evenement: {
     dateCourte: "Juillet",            // grand chiffre en haut des pages, par exemple "11.07"
-    dateLongue: "Juillet 2026",       // par exemple "Samedi 11 juillet 2026"
+    dateLongue: "Juillet 2027",       // par exemple "Samedi 11 juillet 2027"
     lieu: "Lieu à confirmer",
     horaires: "Horaires à confirmer"  // par exemple "De 10 h à 23 h"
   },
@@ -18,7 +18,7 @@ window.BAMART = {
     email: "roberto.ngangoum@yahoo.fr"
   },
 
-  // Chemin de l'affiche, par exemple "images/affiche-2026.jpg"
+  // Chemin de l'affiche, par exemple "images/affiche-2027.jpg"
   affiche: "",
 
   // Lien du dossier photos de l'édition 2025 (Google Drive ou autre)
