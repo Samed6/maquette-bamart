@@ -6,7 +6,7 @@ OUT = sys.argv[1]
 os.makedirs(OUT, exist_ok=True)
 
 IN, YE, BU, PA = '#17196B', '#FFF56E', '#8B1A1A', '#F4EFE4'
-V = '7'  # version des fichiers css et js, à changer pour forcer le rechargement
+V = '8'  # version des fichiers css et js, à changer pour forcer le rechargement
 DEF = {'dateCourte': 'Juillet', 'dateLongue': 'Juillet 2026', 'lieu': 'Lieu à confirmer', 'horaires': 'Horaires à confirmer',
        'telephone': '+33 6 34 09 39 80', 'whatsapp': '33634093980', 'email': 'roberto.ngangoum@yahoo.fr'}
 DC = f'<span data-cfg="evenement.dateCourte">{DEF["dateCourte"]}</span>'
