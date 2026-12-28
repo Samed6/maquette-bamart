@@ -287,3 +287,33 @@ img.slide{object-fit:cover;object-position:45% 8%}
 .logo-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
 .don-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
 @media (max-width:700px){.logo-grid,.don-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* ---- Site réel : images, boutons inactifs, pause, apparitions ---- */
+.slides img.slide{object-fit:cover;object-position:center top}
+.slides-pause{position:absolute;right:12px;bottom:8px;z-index:3;background:var(--in);color:var(--ye);border:1.5px solid var(--ye);font:600 13px/1 "Inter Tight",sans-serif;padding:8px 12px;min-height:32px;cursor:pointer}
+.slides-pause:focus-visible{outline:3px solid var(--ye);outline-offset:2px}
+.mosaic.paused .slide,.mosaic.paused .dots span::after{animation-play-state:paused}
+.conf-img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:center top;display:block;background:#DCD5F2}
+.talk-img{width:100%;aspect-ratio:4/3;object-fit:cover;align-self:center;display:block}
+.talk-alt .talk-img{order:2}
+.who-row{display:flex;align-items:center;gap:14px}
+.who-img{width:56px;height:56px;object-fit:cover;object-position:center top;border:2px solid var(--in);flex:none}
+.logo-slot img{max-width:72%;max-height:78%;width:auto;height:auto;object-fit:contain}
+.expo-sq{background:#fff;border:2px solid var(--in)}
+.expo-sq img{width:100%;height:100%;object-fit:contain}
+.logo-row{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 18px}
+.logo-row img{width:64px;height:64px;object-fit:contain;background:#fff;border:2px solid var(--in);padding:4px}
+.split-img{padding:0;border-top:2px solid var(--in);min-height:360px}
+.split-img img{width:100%;height:100%;object-fit:cover;display:block}
+.cult4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px;background:var(--ye);border:2px solid var(--ye);margin-top:40px}
+.cult4 figure{margin:0;background:var(--pa)}
+.cult4 img{width:100%;aspect-ratio:3/4;object-fit:cover;display:block}
+.cult4 figcaption{padding:10px 12px;font-weight:700;color:var(--in);font-size:15px}
+@media (max-width:700px){.cult4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.flyer.has-img{background:none;padding:0}
+.flyer.has-img img{width:100%;height:100%;object-fit:cover;display:block}
+.is-soon{opacity:.55;cursor:not-allowed;pointer-events:auto}
+.is-soon:hover{background:inherit}
+.js .reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease}
+.js .reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.js .reveal{opacity:1;transform:none;transition:none}}

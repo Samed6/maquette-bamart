@@ -3,12 +3,14 @@
 <head>
 <meta charset="utf-8">
 <title>Bam'Art 2026 · À propos</title>
-<meta name="claude:search" content="Maquette de la page À propos du festival Bam'Art : l'association Bami Power Solidaire de Noisy-le-Grand, ce que le festival transmet de la culture bamiléké et à qui il s'adresse.">
+<meta name="description" content="La page À propos du festival Bam'Art : l'association Bami Power Solidaire de Noisy-le-Grand, ce que le festival transmet de la culture bamiléké et à qui il s'adresse.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;800;900&amp;family=Instrument+Serif:ital@0;1&amp;family=Inter+Tight:wght@200;300;400;500;600;700&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=6">
+<link rel="stylesheet" href="css/style.css?v=7">
+<script src="js/config.js?v=7" defer></script>
+<script src="js/main.js?v=7" defer></script>
 </head>
 <body>
 <a class="skip" href="#contenu">Aller au contenu</a>
@@ -40,7 +42,7 @@
 <div class="prose">
 <p>Bami Power Solidaire rassemble des ressortissants de l'Ouest-Cameroun, Bamiléké et Grassfield, installés en France. L'association organise Bam'Art pour faire connaître la culture bamiléké, garder le lien entre les générations nées ici et là-bas, et ouvrir la fête à tous ceux qui veulent la découvrir.</p>
 <p>Le festival mêle traditions et vie d'aujourd'hui : on y écoute des conférences sur l'investissement au pays, on y mange la cuisine de l'Ouest, on y danse au son des tambours sacrés.</p>
-<p class="note">Texte à relire et compléter par l'association.</p>
+<p data-dev class="note">Texte à relire et compléter par l'association.</p>
 </div>
 </div>
 </section>
@@ -53,6 +55,7 @@
 <div class="prog-row"><span class="num">03</span><span class="row-t">La parole</span><span class="row-d">Contes, proverbes et récits transmis à l'oral d'une génération à l'autre.</span></div>
 <div class="prog-row"><span class="num">04</span><span class="row-t">La sculpture</span><span class="row-d">Tabourets, masques perlés et figures de la royauté bamiléké.</span></div>
 </div>
+<div class="cult4"><figure><img src="images/culture/masque-elephant.jpg" alt="Masque éléphant perlé" width="632" height="868" loading="lazy" decoding="async"><figcaption>Masque éléphant</figcaption></figure><figure><img src="images/culture/tabouret-leopard.jpg" alt="Tabouret sculpté au léopard" width="419" height="541" loading="lazy" decoding="async"><figcaption>Tabouret au léopard</figcaption></figure><figure><img src="images/culture/tabouret-lion.jpg" alt="Tabouret sculpté au lion" width="485" height="668" loading="lazy" decoding="async"><figcaption>Tabouret au lion</figcaption></figure><figure><img src="images/culture/tabouret-araignee.jpg" alt="Tabouret sculpté à l'araignée" width="623" height="868" loading="lazy" decoding="async"><figcaption>Tabouret à l'araignée</figcaption></figure></div>
 </div>
 </section>
 <section class="wrap sec">
@@ -64,24 +67,24 @@
 </div>
 </section>
 <section class="split">
-<div class="split-p" style="padding:0;border-top:2px solid #17196B"><div class="slot " style="height:100%;min-height:360px;background:#DCD5F2" role="img" aria-label="Emplacement photo : Photo des membres de l'association"><span>Photo des membres de l'association</span></div></div>
+<div class="split-p split-img"><img src="images/association/bami-power-solidaire.jpg" alt="Membres de l'association Bami Power Solidaire" width="813" height="444" loading="lazy" decoding="async"></div>
 <div class="split-y">
 <p class="kicker">Nous écrire</p>
 <h2 class="h-md">Rejoindre l'association ou aider le jour J</h2>
-<p>Appel et WhatsApp : +33 6 34 09 39 80<br>E-mail : roberto.ngangoum@yahoo.fr</p>
-<a class="btn-i" href="https://wa.me/33634093980">Écrire sur WhatsApp</a>
+<p>Appel et WhatsApp : <span data-cfg="contact.telephone">+33 6 34 09 39 80</span><br>E-mail : <a data-cfg="contact.email" href="mailto:roberto.ngangoum@yahoo.fr" data-href="mailto:{contact.email}">roberto.ngangoum@yahoo.fr</a></p>
+<a class="btn-i" href="https://wa.me/33634093980" data-href="https://wa.me/{contact.whatsapp}" target="_blank" rel="noopener">Écrire sur WhatsApp</a>
 </div>
 </section>
 </main>
 <footer class="site-foot">
 <div class="wrap foot-grid">
-<div><p class="ft">Contact</p><p>+33 6 34 09 39 80<br>appel et WhatsApp<br>roberto.ngangoum@yahoo.fr</p></div>
+<div><p class="ft">Contact</p><p><span data-cfg="contact.telephone">+33 6 34 09 39 80</span><br>appel et <a href="https://wa.me/33634093980" data-href="https://wa.me/{contact.whatsapp}" target="_blank" rel="noopener">WhatsApp</a><br><a data-cfg="contact.email" href="mailto:roberto.ngangoum@yahoo.fr" data-href="mailto:{contact.email}">roberto.ngangoum@yahoo.fr</a></p></div>
 <div><p class="ft">Organisation</p><p>Association Bami Power Solidaire<br>Noisy-le-Grand</p></div>
 <div><p class="ft">Suivre</p><p>Facebook : FestivalBamartOfficiel<br>Instagram : [compte à confirmer]</p></div>
 <div><p class="ft">Plan du site</p><p class="plan"><a href="index.html">Accueil</a><a href="billets.html">Billets</a><a href="a-propos.html">À propos</a><a href="programme.html">Programme</a><a href="conferences.html">Conférences</a><a href="exposants.html">Exposants</a><a href="sponsors.html">Sponsors &amp; dons</a><a href="edition-2025.html">Édition 2025</a><a href="politique-de-confidentialite.html">Politique de confidentialité</a></p></div>
 </div>
 <p class="mega" aria-hidden="true">BAM'ART</p>
-<p class="copy">© 2026 Bami Power Solidaire · <a href="politique-de-confidentialite.html">Politique de confidentialité</a></p>
+<p class="copy">© <span data-year>2026</span> Bami Power Solidaire · <a href="politique-de-confidentialite.html">Politique de confidentialité</a></p>
 </footer>
 </body>
 </html>
