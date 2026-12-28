@@ -106,4 +106,52 @@
     var a = e.target.closest(".is-soon");
     if (a) e.preventDefault();
   });
+
+  // 10. Visionneuse des photos : flèches, Échap, clic à côté pour fermer
+  var groups = {};
+  document.querySelectorAll("a[data-lb]").forEach(function (a) {
+    var g = a.getAttribute("data-lb");
+    (groups[g] = groups[g] || []).push(a);
+  });
+  if (Object.keys(groups).length) {
+    var box = document.createElement("div");
+    box.className = "lbox";
+    box.hidden = true;
+    box.setAttribute("role", "dialog");
+    box.setAttribute("aria-modal", "true");
+    box.setAttribute("aria-label", "Photo agrandie");
+    box.innerHTML = '<img alt=""><button class="lb-close" type="button" aria-label="Fermer">×</button>' +
+      '<button class="lb-prev" type="button" aria-label="Photo précédente">‹</button>' +
+      '<button class="lb-next" type="button" aria-label="Photo suivante">›</button><p class="lb-count"></p>';
+    document.body.appendChild(box);
+    var bImg = box.querySelector("img"), cur = [], idx = 0, opener = null;
+    function show(i) {
+      idx = (i + cur.length) % cur.length;
+      var a = cur[idx];
+      bImg.src = a.getAttribute("href");
+      bImg.alt = (a.querySelector("img") || {}).alt || "";
+      box.querySelector(".lb-count").textContent = (idx + 1) + " / " + cur.length;
+    }
+    function close() { box.hidden = true; document.body.style.overflow = ""; if (opener) opener.focus(); }
+    Object.keys(groups).forEach(function (g) {
+      groups[g].forEach(function (a, i) {
+        a.addEventListener("click", function (e) {
+          e.preventDefault();
+          cur = groups[g]; opener = a; show(i);
+          box.hidden = false; document.body.style.overflow = "hidden";
+          box.querySelector(".lb-close").focus();
+        });
+      });
+    });
+    box.querySelector(".lb-close").addEventListener("click", close);
+    box.querySelector(".lb-prev").addEventListener("click", function () { show(idx - 1); });
+    box.querySelector(".lb-next").addEventListener("click", function () { show(idx + 1); });
+    box.addEventListener("click", function (e) { if (e.target === box) close(); });
+    document.addEventListener("keydown", function (e) {
+      if (box.hidden) return;
+      if (e.key === "Escape") close();
+      else if (e.key === "ArrowLeft") show(idx - 1);
+      else if (e.key === "ArrowRight") show(idx + 1);
+    });
+  }
 })();

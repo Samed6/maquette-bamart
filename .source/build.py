@@ -6,7 +6,7 @@ OUT = sys.argv[1]
 os.makedirs(OUT, exist_ok=True)
 
 IN, YE, BU, PA = '#17196B', '#FFF56E', '#8B1A1A', '#F4EFE4'
-V = '10'  # version des fichiers css et js, à changer pour forcer le rechargement
+V = '11'  # version des fichiers css et js, à changer pour forcer le rechargement
 DEF = {'dateCourte': 'Juillet', 'dateLongue': 'Juillet 2027', 'lieu': 'Lieu à confirmer', 'horaires': 'Horaires à confirmer',
        'telephone': '+33 6 34 09 39 80', 'whatsapp': '33634093980', 'email': 'roberto.ngangoum@yahoo.fr'}
 DC = f'<span data-cfg="evenement.dateCourte">{DEF["dateCourte"]}</span>'
@@ -24,6 +24,28 @@ def img(path, alt, w, h, cls='', style='', eager=False):
     c = f' class="{cls}"' if cls else ''
     s = f' style="{style}"' if style else ''
     return f'<img{c}{s} src="images/{path}" alt="{alt}" width="{w}" height="{h}"{"" if eager else " loading=\"lazy\""} decoding="async">'
+
+
+P25 = '/home/user/bamart/img2025/'
+ALB = [l.split()[0] for l in open(P25 + 'list.txt').read().splitlines()]
+
+
+def p25(n, alt, cls='', big=False, lb=None, eager=False):
+    """Photo de l'édition 2025 : miniature (ou grande taille) et lien vers la grande image pour la visionneuse."""
+    sub = 'full' if big else 'thumb'
+    w, h = Image.open(f'{P25}{sub}/{n}.jpg').size
+    tag = img(f'2025/{sub}/{n}.jpg', alt, w, h, cls, eager=eager)
+    if lb:
+        return f'<a class="lb-link" href="images/2025/full/{n}.jpg" data-lb="{lb}" aria-label="Agrandir : {alt}">{tag}</a>'
+    return tag
+
+
+def pstrip(items, lb, cap=True):
+    out = '<div class="pstrip">'
+    for n, alt, c in items:
+        fc = f'<figcaption>{c}</figcaption>' if cap and c else ''
+        out += f'<figure>{p25(n, alt, lb=lb)}{fc}</figure>'
+    return out + '</div>'
 
 
 def pay(key, label, cls='btn-i btn-row', icon=True):
@@ -230,8 +252,8 @@ home = f'''<section class="home-hero">
 <div class="mosaic">
 <div class="slides">
 {img('portrait.jpg', "Femme bamiléké coiffée d'un foulard en pagne bleu et blanc", 630, 980, 'slide s1', eager=True)}
-{img('culture/masque-elephant.jpg', 'Masque éléphant perlé bamiléké', 632, 868, 'slide s2')}
-{img('culture/tabouret-araignee.jpg', 'Tabouret bamiléké sculpté au motif de l\'araignée', 623, 868, 'slide s3')}
+{p25('118', 'Invité en toghu, la tenue traditionnelle bamiléké brodée, à l\'édition 2025', 'slide s2', big=True)}
+{p25('063', 'Deux invitées en tenue ndop bleu et blanc à l\'édition 2025', 'slide s3', big=True)}
 </div>
 <div class="mosaic-grid" aria-hidden="true">{cells}</div>
 <div class="dots" aria-hidden="true"><span></span><span></span><span></span></div>
@@ -309,12 +331,12 @@ home = f'''<section class="home-hero">
 </section>
 
 <section class="wrap sec">
-{sec_title('Édition ', '2025', '<a class="link-i" href="edition-2025.html">Photos et vidéo</a>')}
+{sec_title('Édition ', '2025', '<a class="link-i" href="edition-2025.html">Toutes les photos</a>')}
 <div class="ed-grid">
-{slot('Photo 2025', style='grid-column:span 2;grid-row:span 2;background:#DCD5F2')}
+<a class="ed-item" href="edition-2025.html" style="grid-column:span 2;grid-row:span 2">{p25('056', 'La salle pleine pendant l\'édition 2025', big=True)}</a>
 <div class="sq" style="background:{IN}">{glyph('diamond', YE, '50%')}</div>
-{slot('Photo 2025', style='background:#FBEFB0')}
-{slot('Photo 2025', style='background:#E9DDD0')}
+<a class="ed-item" href="edition-2025.html">{p25('036', 'Les intervenants réunis sur la scène en 2025')}</a>
+<a class="ed-item" href="edition-2025.html">{p25('045', 'Stand de jus et de produits du pays en 2025')}</a>
 <div class="sq" style="background:{BU}">{glyph('zig', YE, '60%')}</div>
 </div>
 </section>'''
@@ -404,9 +426,9 @@ apropos = hero("L'association", 'À propos', " de Bam'Art",
 <section class="wrap sec">
 {sec_title('Pour ', 'qui ?')}
 <div class="cards3">
-<div class="card"><div class="card-g" style="background:{IN}">{glyph('diamond', YE, '44')}</div><h3>La communauté bamiléké</h3><p>Les familles de France et d'Europe qui veulent se retrouver et transmettre à leurs enfants.</p></div>
-<div class="card"><div class="card-g" style="background:{BU}">{glyph('zig', YE, '44')}</div><h3>Les entrepreneurs</h3><p>Ceux qui veulent investir au pays ou rencontrer la diaspora, aux conférences et au networking.</p></div>
-<div class="card"><div class="card-g" style="background:{YE}">{glyph('dots', IN, '44')}</div><h3>Tous les curieux</h3><p>Aucune origine requise pour venir goûter, écouter et danser. Gratuit pour les moins de 15 ans.</p></div>
+<div class="card">{p25('049', 'Le public de l\'édition 2025 en tenues traditionnelles', 'card-img')}<div class="card-g" style="background:{IN}">{glyph('diamond', YE, '44')}</div><h3>La communauté bamiléké</h3><p>Les familles de France et d'Europe qui veulent se retrouver et transmettre à leurs enfants.</p></div>
+<div class="card">{p25('043', 'Échanges autour d\'un stand pendant l\'édition 2025', 'card-img')}<div class="card-g" style="background:{BU}">{glyph('zig', YE, '44')}</div><h3>Les entrepreneurs</h3><p>Ceux qui veulent investir au pays ou rencontrer la diaspora, aux conférences et au networking.</p></div>
+<div class="card">{p25('113', 'Deux visiteuses devant le décor du festival en 2025', 'card-img')}<div class="card-g" style="background:{YE}">{glyph('dots', IN, '44')}</div><h3>Tous les curieux</h3><p>Aucune origine requise pour venir goûter, écouter et danser. Gratuit pour les moins de 15 ans.</p></div>
 </div>
 </section>
 <section class="split">
@@ -447,6 +469,8 @@ confp = hero('Symposium culturel', 'Tambours', ' de savoir',
 <section class="wrap sec">
 {sec_title('Le ', 'symposium', '<p>Intervenants et sujets 2025, à remplacer par ceux de 2027. Horaires à confirmer.</p>')}
 <div class="talks">{talk_html}</div>
+<h2 class="h-md2 pstrip-t">Le symposium 2025 <span class="it-burg">en images</span></h2>
+{pstrip([('036', 'Les intervenants réunis sur la scène', ''), ('053', 'Le public pendant le symposium', ''), ('050', 'Le public attentif dans la salle', ''), ('124', 'Prise de parole sur scène', '')], 'conf', False)}
 </section>
 <section class="band-in">
 <div class="wrap sec">
@@ -486,6 +510,8 @@ progp = hero('La journée du festival', 'Programme', ' de la journée',
 <section class="wrap sec">
 {sec_title('Heure ', 'par heure', '<p>Horaires de l\'édition 2025 et horaires à confirmer entre crochets.</p>')}
 {tl}
+<h2 class="h-md2 pstrip-t">La journée 2025 <span class="it-burg">en images</span></h2>
+{pstrip([('036', 'Les intervenants du symposium sur scène', 'Le symposium'), ('045', 'Un stand de jus et de produits du pays', 'Les stands'), ('090', 'Invités en tenues traditionnelles', 'Les tenues'), ('120', 'Remise d\'une distinction sur scène', 'La scène')], 'prog')}
 </section>
 <section id="table" class="band-bu">
 <div class="wrap sec">
@@ -591,6 +617,8 @@ expos = hero('Exposants 2027', 'Exposants', ' votre stand',
 <section class="wrap sec">
 {sec_title('Exposants ', '2025', '<p>Neuf marques étaient présentes.</p>')}
 <div class="expo-grid">{expo_html}</div>
+<h2 class="h-md2 pstrip-t">Les stands <span class="it-burg">en 2025</span></h2>
+{pstrip([(n, 'Stand d\'exposant à l\'édition 2025', '') for n in ['020', '023', '025', '032', '034', '048', '059', '062']], 'expo', False)}
 </section>'''
 page('exposants.html', "Bam'Art 2027 · Exposants",
      "Maquette de la page Exposants du festival Bam'Art : trois tailles de stand (Start 280 €, Medium 360 €, Premium 420 €), la réservation en trois étapes et les neuf exposants de l'édition 2025.",
@@ -629,13 +657,20 @@ G = [  # (type, colonne, ligne, couleur ou motif) sur une grille 6 x 6 sans trou
     ('p', '1', '5', '#E9DDD0'), ('b', '2', '5', 'diamond'), ('p', '3 / 5', '5', '#FBEFB0'), ('p', '5 / 7', '5 / 7', '#E9DDD0'),
     ('p', '1 / 3', '6', '#DCD5F2'), ('y', '3', '6', 'zig'), ('p', '4', '6', '#E9DDD0'),
 ]
+GAL = [('065', 'Trois invités en tenue ndop devant le décor du festival'), ('118', 'Invité en toghu brodé'),
+       ('056', 'La salle pleine pendant la journée'), ('030', 'Les allées des exposants'), ('103', 'Invitée en robe à motifs ndop'),
+       ('136', 'Portrait d\'une invitée en tenue bamiléké'), ('120', 'Remise d\'une distinction sur scène'),
+       ('053', 'Le public pendant le symposium'), ('143', 'Invité en grand boubou bleu'), ('123', 'Les lauréats sur scène'),
+       ('084', 'Invitée devant le panneau de bienvenue'), ('058', 'Stand de plantes et de produits frais'), ('127', 'Remise de diplôme sur scène')]
 gal = ''
 k = 0
 for t, col, row, v in G:
     st = f'grid-column:{col};grid-row:{row};'
     if t == 'p':
+        n, alt = GAL[k]
         k += 1
-        gal += slot(f'Photo {k}', 'gal-slot', st + 'background:' + v)
+        big = '/' in col or '/' in row
+        gal += f'<div class="gal-item" style="{st}">{p25(n, alt, big=bool(big), lb="gal")}</div>'
     else:
         bgc, ink = {'g': (IN, YE), 'b': (BU, YE), 'y': (YE, IN)}[t]
         gal += f'<div class="sq" style="{st}background:{bgc}" aria-hidden="true">{glyph(v, ink, "50%")}</div>'
@@ -645,20 +680,19 @@ ed = hero('Retour en images', 'Édition', ' 2025',
 <section class="wrap sec">
 {sec_title('La ', 'galerie', '<a class="btn-y-i" href="#album">Voir l\'album complet</a>')}
 <div class="gallery">{gal}</div>
-<p class="note">Photos de l'édition 2025 à reprendre du dossier Google Drive de l'association.</p>
 </section>
-<section class="band-in">
+<section id="album" class="band-in">
 <div class="wrap sec">
-{sec_title('La ', 'vidéo', color='y')}
-<div class="video video-big" role="img" aria-label="Emplacement vidéo de l'édition 2025">{PLAY}<span>Vidéo de l'édition 2025</span></div>
+{sec_title('L\'album ', 'complet', f'<p>{len(ALB)} photos de la journée. Touchez une photo pour l\'agrandir.</p>', color='y')}
+<div class="album">{''.join(p25(n, f"Photo {i + 1} de l'édition 2025 du festival Bam'Art", lb='album') for i, n in enumerate(ALB))}</div>
 </div>
 </section>
-<section id="album" class="split">
+<section class="split">
 <div class="split-y">
-<p class="kicker">Album complet</p>
-<h2 class="h-md">Toutes les photos de la journée</h2>
-<p>Le dossier complet des photos et vidéos de la journée, partagé par l'association.</p>
-<a class="btn-i" href="#album" data-href="{{albumPhotos}}" data-ext data-soon="Album bientôt en ligne"><span class="lbl">Ouvrir l'album</span></a>
+<p class="kicker">Vous y étiez ?</p>
+<h2 class="h-md">Retrouvez-vous dans l'album</h2>
+<p>Pour recevoir une photo en grand format ou demander son retrait, écrivez à l'association : {MAIL}</p>
+<a class="btn-i" {WA}>Écrire sur WhatsApp</a>
 </div>
 <div class="split-p">
 <p class="kicker">Et en 2027</p>
@@ -668,10 +702,12 @@ ed = hero('Retour en images', 'Édition', ' 2025',
 </div>
 </section>'''
 page('edition-2025.html', "Bam'Art 2027 · Édition 2025",
-     "Maquette de la page Édition 2025 du festival Bam'Art : galerie de photos de la journée du 10 mai 2025 à Paris 13e, la vidéo de l'édition et le lien vers l'album complet.",
+     "Maquette de la page Édition 2025 du festival Bam'Art : galerie de photos de la journée du 10 mai 2025 à Paris 13e et l'album complet de la journée.",
      'edition-2025.html', ed)
 
 shutil.copy('/home/user/bamart/site/style.css', os.path.join(OUT, 'css', 'style.css'))
+shutil.copytree(P25 + 'full', os.path.join(OUT, 'images', '2025', 'full'), dirs_exist_ok=True)
+shutil.copytree(P25 + 'thumb', os.path.join(OUT, 'images', '2025', 'thumb'), dirs_exist_ok=True)
 IMG = '/home/user/bamart/img/'
 for pre, folder in [('intervenant-', 'intervenants'), ('logo-', 'logos'), ('exposant-', 'exposants'), ('culture-', 'culture'), ('conference-', 'conferences'), ('association-', 'association')]:
     os.makedirs(os.path.join(OUT, 'images', folder), exist_ok=True)

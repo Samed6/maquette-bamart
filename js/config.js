@@ -21,9 +21,6 @@ window.BAMART = {
   // Chemin de l'affiche, par exemple "images/affiche-2027.jpg"
   affiche: "",
 
-  // Lien du dossier photos de l'édition 2025 (Google Drive ou autre)
-  albumPhotos: "",
-
   // Liens de paiement PayPal ou Stripe, un par pack
   paiement: {
     "standard": "",

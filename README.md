@@ -23,8 +23,8 @@ Aucun outil à installer : pas de framework, pas de build obligatoire.
 ```
 css/style.css     feuille de style commune
 js/config.js      réglages du site (date, contacts, affiche, liens de paiement)
-js/main.js        menu mobile, pause du diaporama, apparitions, lecture de config.js
-images/           photos et logos, rangés par dossier
+js/main.js        menu mobile, pause du diaporama, visionneuse photo, apparitions, lecture de config.js
+images/           photos et logos, rangés par dossier (images/2025 : photos de l'édition 2025)
 .source/build.py  générateur Python des pages (facultatif, voir plus bas)
 ```
 
@@ -35,13 +35,16 @@ Tout ce qui va changer avant le festival se règle dans `js/config.js`, sans tou
 - `evenement` : date courte, date longue, lieu, horaires.
 - `contact` : téléphone, numéro WhatsApp (indicatif et numéro, sans espace ni +), e-mail.
 - `affiche` : chemin de l'affiche, par exemple `images/affiche-2027.jpg`. Elle s'affiche alors sur l'accueil et le programme, avec son bouton de téléchargement.
-- `albumPhotos` : lien du dossier photos de l'édition 2025.
 - `paiement` : un lien PayPal ou Stripe par pack (`standard`, `confort`, `medium`, `premium`, `entree`, `entree-conferences`, `tombola`, `stand-start`, `stand-medium`, `stand-premium`, `don`).
 - `notesDeTravail` : `true` affiche les petites notes « à confirmer », `false` les retire. À passer à `false` avant la mise en ligne.
 
 Tant qu'un lien vaut `""`, le bouton correspondant affiche « Bientôt disponible » et ne mène nulle part. Dès qu'il est rempli, le bouton ouvre la page de paiement dans un nouvel onglet.
 
 Le texte présent dans le HTML sert de valeur de secours si JavaScript est désactivé : après un changement de contact ou de date, le plus propre est de le reporter aussi dans `.source/build.py` et de régénérer les pages.
+
+## Photos de l'édition 2025
+
+Les 98 photos retenues (sur 146 reçues, doublons écartés) existent en deux tailles : `images/2025/thumb/` (560 px, pour les vignettes) et `images/2025/full/` (1 280 px, pour la visionneuse et les grands formats). Elles alimentent le diaporama de l'accueil, la galerie et l'album de la page Édition 2025, et les bandeaux photo des pages Programme, Conférences, Exposants et À propos. Un clic sur une photo l'ouvre en grand ; les flèches du clavier passent à la suivante.
 
 ## Tester en local
 
@@ -57,7 +60,7 @@ puis ouvrir http://localhost:8000.
 
 Les 9 pages partagent le même en-tête et le même pied de page. Elles sont produites par `.source/build.py`, ce qui évite de recopier une modification du menu dans chaque fichier. Le script attend Python 3 avec Pillow et des chemins de travail propres à sa machine d'origine : on peut aussi modifier directement les fichiers HTML.
 
-Après une modification de `css/style.css` ou des fichiers `js/`, changer le numéro `?v=10` dans les balises `<link>` et `<script>` des pages pour forcer le navigateur à recharger.
+Après une modification de `css/style.css` ou des fichiers `js/`, changer le numéro `?v=11` dans les balises `<link>` et `<script>` des pages pour forcer le navigateur à recharger.
 
 ## Ce qui reste à fournir par l'association
 
@@ -66,7 +69,7 @@ Après une modification de `css/style.css` ou des fichiers `js/`, changer le num
 - Liens de paiement PayPal ou Stripe des packs, des stands et des dons, et les formules définitives.
 - Billets avec QR code : l'outil reste à choisir.
 - L'affiche 2027.
-- Les photos et la vidéo de l'édition 2025 (dossier Google Drive) et le lien de l'album.
+- Une vidéo de l'édition 2025, si l'association veut en montrer une.
 - Le logo Bam'Art en bonne qualité.
 - Les intervenants 2027, les noms des donateurs, les formules de sponsoring.
 - Les mentions de la politique de confidentialité (adresse du siège, RNA, durée de conservation, prestataires).
