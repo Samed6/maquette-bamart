@@ -43,7 +43,7 @@
     document.querySelectorAll("[data-affiche]").forEach(function (box) {
       var im = new Image();
       im.src = cfg.affiche;
-      im.alt = "Affiche officielle du festival Bam'Art 2026";
+      im.alt = "Affiche officielle du festival Bam'Art 2027";
       im.loading = "lazy";
       box.innerHTML = "";
       box.appendChild(im);
