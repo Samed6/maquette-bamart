@@ -6,7 +6,7 @@ OUT = sys.argv[1]
 os.makedirs(OUT, exist_ok=True)
 
 IN, YE, BU, PA = '#17196B', '#FFF56E', '#8B1A1A', '#F4EFE4'
-V = '12'  # version des fichiers css et js, à changer pour forcer le rechargement
+V = '13'  # version des fichiers css et js, à changer pour forcer le rechargement
 DEF = {'dateCourte': 'Juillet', 'dateLongue': 'Juillet 2027', 'lieu': 'Lieu à confirmer', 'horaires': 'Horaires à confirmer',
        'telephone': '+33 6 34 09 39 80', 'whatsapp': '33634093980', 'email': 'roberto.ngangoum@yahoo.fr'}
 DC = f'<span data-cfg="evenement.dateCourte">{DEF["dateCourte"]}</span>'
@@ -204,7 +204,7 @@ def prog_rows(rows):
 
 # ---------------------------------------------------------------- Accueil
 LOGO_ROW = ''.join(img('logos/' + f + '.jpg', 'Logo ' + n, 120, 120) for n, f in [
-    ('IYU', 'iyu'), ('Trace Africa', 'trace-africa'), ('Africa Radio', 'africa-radio'), ('Cindy Hair Shop', 'cindy-hair-shop'),
+    ('Cindy Hair Shop', 'cindy-hair-shop'),
     ('DM et NG Apparts', 'dm-ng-apparts'), ('Cindy Fashion', 'cindy-fashion')])
 CULT4 = ''.join(f'<figure>{img("culture/" + f + ".jpg", a, w, h)}<figcaption>{c}</figcaption></figure>' for f, a, w, h, c in [
     ('masque-elephant', 'Masque éléphant perlé', 632, 868, 'Masque éléphant'),
@@ -537,8 +537,7 @@ page('programme.html', "Bam'Art 2027 · Programme",
      'programme.html', progp)
 
 # ---------------------------------------------------------------- Sponsors
-sp = [('IYU', 'Transferts d\'argent', 'iyu', 463, 466), ('Trace Africa', 'Média, musique', 'trace-africa', 291, 295), ('Africa Radio', 'Radio', 'africa-radio', 291, 292),
-      ('Cindy Hair Shop', 'Produits capillaires', 'cindy-hair-shop', 220, 213), ('DM &amp; NG Apparts', 'Immobilier à Bafoussam', 'dm-ng-apparts', 472, 416), ('Cindy Fashion', 'Mode, Paris', 'cindy-fashion', 302, 278)]
+sp = [('Cindy Hair Shop', 'Produits capillaires', 'cindy-hair-shop', 220, 213), ('DM &amp; NG Apparts', 'Immobilier à Bafoussam', 'dm-ng-apparts', 472, 416), ('Cindy Fashion', 'Mode, Paris', 'cindy-fashion', 302, 278)]
 sp_html = ''.join(f'''<div class="logo-card">
 <div class="logo-slot">{img("logos/" + f + ".jpg", "Logo " + n, w, h)}</div>
 <div class="logo-t"><h3>{n}</h3><p class="muted">{d}</p></div>
@@ -577,7 +576,7 @@ spons = hero('Partenaires et donateurs', 'Sponsors', ' &amp; donateurs',
 </div>
 </section>'''
 page('sponsors.html', "Bam'Art 2027 · Sponsors & donateurs",
-     "Maquette de la page Sponsors et donateurs du festival Bam'Art : les six partenaires de l'édition 2025, le contact pour devenir sponsor, la liste des donateurs et le bouton pour faire un don.",
+     "Maquette de la page Sponsors et donateurs du festival Bam'Art : les trois partenaires de l'édition 2025, le contact pour devenir sponsor, la liste des donateurs et le bouton pour faire un don.",
      'sponsors.html', spons)
 
 # ---------------------------------------------------------------- Exposants
@@ -713,6 +712,6 @@ IMG = '/home/user/bamart/img/'
 for pre, folder in [('intervenant-', 'intervenants'), ('logo-', 'logos'), ('exposant-', 'exposants'), ('culture-', 'culture'), ('conference-', 'conferences'), ('association-', 'association')]:
     os.makedirs(os.path.join(OUT, 'images', folder), exist_ok=True)
     for f in os.listdir(IMG):
-        if f.startswith(pre):
+        if f.startswith(pre) and f not in ('logo-iyu.jpg', 'logo-trace-africa.jpg', 'logo-africa-radio.jpg'):
             shutil.copy(IMG + f, os.path.join(OUT, 'images', folder, f[len(pre):]))
 print('ok')
