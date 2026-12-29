@@ -11,6 +11,7 @@ Aucun outil à installer : pas de framework, pas de build obligatoire.
 | `index.html` | Accueil (diaporama, programme résumé, affiche, conférences, packs) |
 | `billets.html` | Billets et packs |
 | `programme.html` | Programme heure par heure, cuisine, affiche |
+| `tombola.html` | Tombola et jeux : lots, participation, jeux, règlement |
 | `conferences.html` | Les 4 conférences |
 | `a-propos.html` | L'association |
 | `sponsors.html` | Sponsors, donateurs et dons (`#donateurs`) |
@@ -60,7 +61,7 @@ puis ouvrir http://localhost:8000.
 
 Les 9 pages partagent le même en-tête et le même pied de page. Elles sont produites par `.source/build.py`, ce qui évite de recopier une modification du menu dans chaque fichier. Le script attend Python 3 avec Pillow et des chemins de travail propres à sa machine d'origine : on peut aussi modifier directement les fichiers HTML.
 
-Après une modification de `css/style.css` ou des fichiers `js/`, changer le numéro `?v=13` dans les balises `<link>` et `<script>` des pages pour forcer le navigateur à recharger.
+Après une modification de `css/style.css` ou des fichiers `js/`, changer le numéro `?v=14` dans les balises `<link>` et `<script>` des pages pour forcer le navigateur à recharger.
 
 ## Ce qui reste à fournir par l'association
 
@@ -72,6 +73,7 @@ Après une modification de `css/style.css` ou des fichiers `js/`, changer le num
 - Une vidéo de l'édition 2025, si l'association veut en montrer une.
 - Le logo Bam'Art en bonne qualité.
 - Les intervenants 2027, les noms des donateurs, les formules de sponsoring.
+- Les lots 2027, la liste des jeux et le règlement de la tombola.
 - Les mentions de la politique de confidentialité (adresse du siège, RNA, durée de conservation, prestataires).
 
 ## Mise en ligne

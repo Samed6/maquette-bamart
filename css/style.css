@@ -355,3 +355,11 @@ img{max-width:100%;height:auto}
 @media (max-width:600px){.lbox{padding:64px 8px}.lb-prev,.lb-next{top:auto;bottom:6px;transform:none}}
 .ed-item img,.gal-item img,.pstrip img,.album img,.card-img,.slides img.slide{object-position:center 22%}
 .credit{margin-top:14px;font-size:13px;color:var(--mu2)}
+/* ---- Tombola & jeux ---- */
+@media (max-width:1240px){.nav-links{display:none}.menu-sm{display:block}.cta{margin-left:auto}}
+.lots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px;background:var(--in);border:2px solid var(--in)}
+.lot{background:var(--pa);display:flex;gap:22px;align-items:center;padding:26px}
+.lot-g{width:84px;height:84px;flex:none;display:flex;align-items:center;justify-content:center}
+.lot h3{font-family:Unbounded,sans-serif;font-weight:800;font-size:clamp(18px,1.8vw,24px);line-height:1.2;color:var(--in);margin:4px 0 6px}
+@media (max-width:700px){.lots{grid-template-columns:1fr}.lot{padding:20px}.lot-g{width:64px;height:64px}}
+.tomb-cta{display:flex;flex-wrap:wrap;gap:16px;margin-top:36px}

@@ -6,7 +6,7 @@ OUT = sys.argv[1]
 os.makedirs(OUT, exist_ok=True)
 
 IN, YE, BU, PA = '#17196B', '#FFF56E', '#8B1A1A', '#F4EFE4'
-V = '13'  # version des fichiers css et js, à changer pour forcer le rechargement
+V = '14'  # version des fichiers css et js, à changer pour forcer le rechargement
 DEF = {'dateCourte': 'Juillet', 'dateLongue': 'Juillet 2027', 'lieu': 'Lieu à confirmer', 'horaires': 'Horaires à confirmer',
        'telephone': '+33 6 34 09 39 80', 'whatsapp': '33634093980', 'email': 'roberto.ngangoum@yahoo.fr'}
 DC = f'<span data-cfg="evenement.dateCourte">{DEF["dateCourte"]}</span>'
@@ -101,6 +101,7 @@ PLAY = '<svg width="64" height="64" viewBox="0 0 40 40" aria-hidden="true"><path
 NAV = [
     ('a-propos.html', 'À propos'),
     ('programme.html', 'Programme'),
+    ('tombola.html', 'Tombola &amp; jeux'),
     ('conferences.html', 'Conférences'),
     ('exposants.html', 'Exposants'),
     ('sponsors.html', 'Sponsors &amp; dons'),
@@ -270,7 +271,7 @@ home = f'''<section class="home-hero">
     ('02', 'Cuisine du pays', 'Kondré, nkui, taro sauce jaune et vin de palme, aux stands de restauration.'),
     ('03', 'Défilé de mode', 'Tenues traditionnelles et créations modernes sur le même podium.'),
     ('04', 'Musique &amp; danses', 'Tambours sacrés et danses traditionnelles jusqu\'à la fin de la soirée.'),
-    ('05', 'Tombola', 'Un billet d\'avion et une semaine au pays bamiléké, des cosmétiques afro, des soins capillaires.'),
+    ('05', 'Tombola &amp; jeux', 'Un billet d\'avion et une semaine au pays bamiléké, des cosmétiques afro, des soins capillaires. <a href="tombola.html">Voir la tombola et les jeux</a>'),
     ('06', 'Networking business', 'Rencontrer les entrepreneurs et investisseurs de la diaspora.'),
 ])}
 </section>
@@ -390,7 +391,7 @@ billets = hero('Billetterie · édition 2027', 'Billets', ' &amp; packs',
 </section>
 <section id="paiement" class="split3">
 <div style="background:{YE}"><p class="kicker">Paiement</p><p>Chaque bouton ouvre la page de paiement sécurisée du pack. Le billet arrive ensuite par e-mail.</p></div>
-<div style="background:{BU};color:{PA}"><p class="kicker" style="color:{YE}">Tombola</p><p>Tirage en public en fin d'après-midi : un billet d'avion et une semaine au pays bamiléké, des cosmétiques afro, des soins capillaires.</p></div>
+<div style="background:{BU};color:{PA}"><p class="kicker" style="color:{YE}">Tombola</p><p>Tirage en public en fin d'après-midi : un billet d'avion et une semaine au pays bamiléké, des cosmétiques afro, des soins capillaires. <a href="tombola.html" style="color:{YE}">La tombola et les jeux</a></p></div>
 <div style="background:{PA}"><p class="kicker">Une question</p><p><a {WA}>WhatsApp</a> au {TEL}. Billets aussi en vente à l'entrée.</p></div>
 </section>'''
 page('billets.html', "Bam'Art 2027 · Billets & packs",
@@ -493,13 +494,13 @@ timeline = [
     ('11 h à 16 h', 'Symposium culturel', 'Quatre conférences sur l\'investissement au pays, le développement personnel, l\'inculturation et l\'entrepreneuriat.', 'conferences.html'),
     ('[12 h 00]', 'Cuisine du pays', 'Kondré, nkui, taro sauce jaune et vin de palme aux stands de restauration.', '#table'),
     ('[15 h 00]', 'Défilé de mode', 'Tenues traditionnelles et créations modernes sur le même podium.', None),
-    ('[17 h 00]', 'Tirage de la tombola', 'Tirage en public : un billet d\'avion et une semaine au pays bamiléké, des cosmétiques afro, des soins capillaires.', None),
+    ('[17 h 00]', 'Tirage de la tombola', 'Tirage en public : un billet d\'avion et une semaine au pays bamiléké, des cosmétiques afro, des soins capillaires.', 'tombola.html'),
     ('[18 h 00]', 'Musique &amp; danses', 'Tambours sacrés et danses traditionnelles jusqu\'à la fermeture.', None),
     ('Toute la journée', 'Networking business', 'Rencontrer les entrepreneurs et investisseurs de la diaspora.', None),
 ]
 tl = '<div class="rows">'
 for h, t, d, link in timeline:
-    more = f' <a href="{link}">{"Voir les conférences" if link == "conferences.html" else "Voir les plats"}</a>' if link else ''
+    more = f' <a href="{link}">{ {"conferences.html": "Voir les conférences", "tombola.html": "Voir la tombola et les jeux"}.get(link, "Voir les plats") }</a>' if link else ''
     tl += f'<div class="prog-row"><span class="time-row">{h}</span><span class="row-t">{t}</span><span class="row-d">{d}{more}</span></div>'
 tl += '</div>'
 dishes = ['Kondré', 'Nkui', 'Taro sauce jaune', 'Plantains frits', 'Fufu de maïs', 'Vin de palme']
@@ -622,6 +623,57 @@ expos = hero('Exposants 2027', 'Exposants', ' votre stand',
 page('exposants.html', "Bam'Art 2027 · Exposants",
      "Maquette de la page Exposants du festival Bam'Art : trois tailles de stand (Start 280 €, Medium 360 €, Premium 420 €), la réservation en trois étapes et les neuf exposants de l'édition 2025.",
      'exposants.html', expos)
+
+# ---------------------------------------------------------------- Tombola & jeux
+lots = [('I.', 'Un billet d\'avion et une semaine au pays bamiléké', 'Le gros lot de l\'édition 2025.', BU, 'diamond'),
+        ('II.', 'Des cosmétiques afro', 'Lots offerts en 2025.', IN, 'zig'),
+        ('III.', 'Des soins capillaires', 'Lots offerts en 2025.', IN, 'dots'),
+        ('IV.', '[Lot à compléter]', '[Description et partenaire qui offre le lot]', BU, 'cross')]
+lots_html = ''.join(f'''<div class="lot"><div class="lot-g" style="background:{bg}">{glyph(g, YE, '46')}</div>
+<div><p class="roman">{n}</p><h3>{t}</h3><p class="muted">{d}</p></div></div>''' for n, t, d, bg, g in lots)
+jeux = [('[Jeu 1]', '[Nom du jeu, à qui il s\'adresse, ce qu\'on gagne]', 'diamond', IN),
+        ('[Jeu 2]', '[Nom du jeu, à qui il s\'adresse, ce qu\'on gagne]', 'zig', BU),
+        ('[Jeu 3]', '[Nom du jeu, à qui il s\'adresse, ce qu\'on gagne]', 'dots', YE)]
+jeux_html = ''.join(f'''<div class="card"><div class="card-g" style="background:{bg}">{glyph(g, IN if bg == YE else YE, '44')}</div><h3>{t}</h3><p>{d}</p></div>''' for t, d, g, bg in jeux)
+tomb = hero('Pendant le festival', 'Tombola', ' &amp; jeux',
+            f'<p>Tirage en public en fin d\'après-midi.<br>Ticket à 3 € (tarif 2025, à confirmer) ou inclus dans tous les packs.</p>',
+            'iybiidiyziibioyidiibyizi', DC) + f'''
+<section class="wrap sec">
+{sec_title('Les ', 'lots', '<p>Les lots de l\'édition 2025. Ceux de 2027 sont annoncés au fil des partenariats.</p>')}
+<div class="lots">{lots_html}</div>
+<p class="note">Lots 2027 à confirmer par l'association.</p>
+</section>
+<section class="band-in">
+<div class="wrap sec">
+{sec_title('Participer en ', '3 étapes', color='y')}
+<div class="rows rows-l">
+<div class="prog-row"><span class="num">01</span><span class="row-t">Prendre un ticket</span><span class="row-d">En ligne, à l\'unité, ou avec n\'importe quel pack : la tombola est incluse dans les quatre.</span></div>
+<div class="prog-row"><span class="num">02</span><span class="row-t">Garder son numéro</span><span class="row-d">Le numéro du ticket est celui qui sera tiré au sort.</span></div>
+<div class="prog-row"><span class="num">03</span><span class="row-t">Assister au tirage</span><span class="row-d">En public, sur la scène, en fin d\'après-midi : [heure du tirage].</span></div>
+</div>
+<div class="tomb-cta">
+{pay('tombola', 'Acheter un ticket de tombola', 'btn-y btn-lg')}
+<a class="btn-line-l btn-lg" href="billets.html">Voir les packs</a>
+</div>
+</div>
+</section>
+<section class="wrap sec">
+{sec_title('Les ', 'jeux', '<p>Des animations pour petits et grands pendant toute la journée.</p>')}
+<div class="cards3">{jeux_html}</div>
+<p class="note">Liste des jeux à fournir par l'association.</p>
+</section>
+<section class="split">
+<div class="split-y">
+<p class="kicker">Règlement</p>
+<h2 class="h-md">Ce qu\'il faut savoir</h2>
+{prog_rows([('01', 'Tirage', '[Date, heure et lieu du tirage]'), ('02', 'Présence', '[Faut-il être présent pour gagner ?]'), ('03', 'Remise des lots', '[Comment et jusqu\'à quand récupérer son lot]')])}
+<p class="note">Règlement complet à fournir par l\'association.</p>
+</div>
+<div class="split-p split-img">{p25('049', 'Le public de l\'édition 2025 dans la salle du festival')}</div>
+</section>'''
+page('tombola.html', "Bam'Art 2027 · Tombola & jeux",
+     "La page Tombola et jeux du festival Bam'Art 2027 : les lots, comment participer, les jeux de la journée et le règlement.",
+     'tombola.html', tomb)
 
 # ---------------------------------------------------------------- Politique de confidentialité
 pol_secs = [
