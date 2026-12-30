@@ -87,6 +87,8 @@ En attendant, le site affiche « annoncé prochainement » ou « Bientôt dispon
 
 ## Mise en ligne sur LWS
 
-Le site est hébergé chez LWS. Il suffit d'envoyer le contenu du dépôt (sans le dossier `.git`) à la racine du site, le dossier `htdocs`, par le gestionnaire de fichiers du panel LWS ou par FTP. Le fichier `.htaccess` doit faire partie de l'envoi : il force le HTTPS et branche la page 404.
+Le site est en ligne sur https://festibamart.com, hébergé chez LWS. Sur l'hébergement, le dossier du site est `htdocs/festibamart.com`.
 
-Pour une mise à jour, renvoyer seulement les fichiers modifiés.
+Pour une mise à jour, envoyer les fichiers modifiés dans ce dossier, par le gestionnaire de fichiers du panel LWS ou par FTP. Le fichier `.htaccess` fait partie du site : il force le HTTPS, retire le www et branche la page 404. Ne pas envoyer le dossier `.git` ni le README.
+
+L'ancien site WordPress de l'édition 2025 est gardé tel quel dans `htdocs/ancien-site-wordpress-2025`, hors ligne. Sa base de données n'a pas été touchée.
