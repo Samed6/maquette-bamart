@@ -1,0 +1,47 @@
+# Site du festival Bam'Art : réglages Apache pour l'hébergement LWS
+
+# Pas de liste des fichiers dans les dossiers
+Options -Indexes
+
+# Page d'accueil et page d'erreur
+DirectoryIndex index.html
+ErrorDocument 404 /404.html
+
+# Tout le site en HTTPS, sans le www
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteCond %{HTTPS} off [OR]
+  RewriteCond %{HTTP_HOST} ^www\. [NC]
+  RewriteCond %{HTTP_HOST} ^(?:www\.)?(.+)$ [NC]
+  RewriteRule ^ https://%1%{REQUEST_URI} [L,R=301]
+</IfModule>
+
+# Compression des fichiers texte
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/css application/javascript text/javascript image/svg+xml application/xml text/plain
+</IfModule>
+
+# Cache navigateur : les pages se rechargent toujours, le CSS et le JS sont versionnés (?v=)
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresDefault "access plus 1 day"
+  ExpiresByType text/html "access plus 0 seconds"
+  ExpiresByType text/css "access plus 1 year"
+  ExpiresByType application/javascript "access plus 1 year"
+  ExpiresByType text/javascript "access plus 1 year"
+  ExpiresByType image/jpeg "access plus 1 month"
+  ExpiresByType image/png "access plus 1 month"
+  ExpiresByType image/svg+xml "access plus 1 month"
+</IfModule>
+
+# En-têtes de sécurité de base
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set X-Frame-Options "SAMEORIGIN"
+</IfModule>
+
+# Fichiers du dépôt à ne pas servir
+<FilesMatch "^(README\.md|\.nojekyll|\.gitignore)$">
+  Require all denied
+</FilesMatch>

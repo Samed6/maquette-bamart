@@ -1,4 +1,4 @@
-/* Bam'Art 2026 · maquette statique */
+/* Site du festival Bam'Art 2027 : feuille de style commune */
 :root{--in:#17196B;--ye:#FFF56E;--bu:#8B1A1A;--pa:#F4EFE4;--ink:#14122B;--mu:#4A4766;--mu2:#3B3858}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
@@ -28,6 +28,7 @@ p{margin:0}
 .roman{font-family:'Instrument Serif',serif;font-style:italic;font-size:26px;color:var(--bu)}
 .muted{color:var(--mu);font-size:15px}
 .note{margin-top:18px;font-size:14px;color:#5A577A}
+.lead-p{font-size:clamp(17px,1.4vw,20px);line-height:1.5;color:inherit;opacity:.8;max-width:760px}
 .note-l{margin-top:18px;font-size:14px;color:#C9C6EA}
 .lead{font-size:clamp(18px,1.6vw,22px);line-height:1.5;color:var(--mu2);max-width:760px;margin-bottom:28px}
 .thin{font-weight:200;font-size:54px;letter-spacing:-2px;line-height:1}

@@ -8,8 +8,8 @@ window.BAMART = {
   evenement: {
     dateCourte: "Juillet",            // grand chiffre en haut des pages, par exemple "11.07"
     dateLongue: "Juillet 2027",       // par exemple "Samedi 11 juillet 2027"
-    lieu: "Lieu à confirmer",
-    horaires: "Horaires à confirmer"  // par exemple "De 10 h à 23 h"
+    lieu: "Lieu annoncé prochainement",
+    horaires: "Horaires annoncés prochainement"  // par exemple "De 10 h à 23 h"
   },
 
   contact: {
@@ -34,9 +34,5 @@ window.BAMART = {
     "stand-medium": "",
     "stand-premium": "",
     "don": ""
-  },
-
-  // Les notes de travail (textes « à confirmer ») restent visibles tant que c'est true.
-  // Passer à false avant la mise en ligne.
-  notesDeTravail: true
+  }
 };

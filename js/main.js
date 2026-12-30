@@ -51,15 +51,10 @@
     });
   }
 
-  // 4. Notes de travail
-  if (cfg.notesDeTravail === false) {
-    document.querySelectorAll("[data-dev]").forEach(function (n) { n.remove(); });
-  }
-
-  // 5. Année du pied de page
+  // 4. Année du pied de page
   document.querySelectorAll("[data-year]").forEach(function (y) { y.textContent = new Date().getFullYear(); });
 
-  // 6. Menu mobile : se ferme sur un lien, la touche Échap ou un clic à côté
+  // 5. Menu mobile : se ferme sur un lien, la touche Échap ou un clic à côté
   var menu = document.querySelector(".menu-sm");
   if (menu) {
     menu.addEventListener("click", function (e) { if (e.target.closest("a")) menu.open = false; });
@@ -73,7 +68,7 @@
     });
   }
 
-  // 7. Diaporama de l'accueil : bouton pause (le défilement lui-même est en CSS)
+  // 6. Diaporama de l'accueil : bouton pause (le défilement lui-même est en CSS)
   var mosaic = document.querySelector(".mosaic");
   var pauseBtn = document.querySelector(".slides-pause");
   if (mosaic && pauseBtn && !reduce) {
@@ -85,7 +80,7 @@
     });
   }
 
-  // 8. Apparition douce des sections au défilement
+  // 7. Apparition douce des sections au défilement
   if (!reduce && "IntersectionObserver" in window) {
     var secs = Array.prototype.slice.call(document.querySelectorAll("main > section")).slice(1);
     var io = new IntersectionObserver(function (entries) {
@@ -101,13 +96,13 @@
     });
   }
 
-  // 9. Les boutons « Bientôt disponible » ne font rien
+  // 8. Les boutons « Bientôt disponible » ne font rien
   document.addEventListener("click", function (e) {
     var a = e.target.closest(".is-soon");
     if (a) e.preventDefault();
   });
 
-  // 10. Visionneuse des photos : flèches, Échap, clic à côté pour fermer
+  // 9. Visionneuse des photos : flèches, Échap, clic à côté pour fermer
   var groups = {};
   document.querySelectorAll("a[data-lb]").forEach(function (a) {
     var g = a.getAttribute("data-lb");
